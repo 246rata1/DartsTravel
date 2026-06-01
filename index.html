@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界ダーツの旅 - WORLD DARTS TRAVEL</title>
+  <!-- Google Fonts: Outfit & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 背景の星空 -->
+  <div class="stars-bg"></div>
+
+  <div class="app-container">
+    
+    <!-- 音声ミュートボタン -->
+    <div class="controls">
+      <button id="btn-mute" class="icon-btn" title="ミュート切り替え">
+        <!-- スピーカーアイコン (SVG) -->
+        <svg id="svg-unmuted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M5.889 16H2a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h3.889l5.294-4.332a.5.5 0 0 1 .817.387v16.09a.5.5 0 0 1-.817.387L5.889 16zm13.517-4a4.5 4.5 0 0 0-2.302-3.93 1 1 0 1 0-1.02 1.72 2.5 2.5 0 0 1 0 4.42 1 1 0 1 0 1.02 1.72 4.5 4.5 0 0 0 2.302-3.93zM22 12c0-3.962-1.95-7.47-4.949-9.61a1 1 0 1 0-1.2 1.6A10.002 10.002 0 0 1 20 12c0 3.39-1.69 6.39-4.27 8.21a1 1 0 1 0 1.2 1.6C19.98 19.64 22 15.992 22 12z"/>
+        </svg>
+        <svg id="svg-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display: none;">
+          <path d="M5.889 16H2a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h3.889l5.294-4.332a.5.5 0 0 1 .817.387v16.09a.5.5 0 0 1-.817.387L5.889 16zm12.39-7.798a1 1 0 1 0-1.414 1.414L18.586 11.5l-1.72 1.72a1 1 0 1 0 1.414 1.414l1.72-1.72 1.72 1.72a1 1 0 0 0 1.414-1.414l-1.72-1.72 1.72-1.72a1 1 0 0 0-1.414-1.414l-1.72 1.72-1.72-1.72z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- タイトルヘッダー -->
+    <header>
+      <h1>World Darts Travel</h1>
+      <p>〜 世界ココ掘れワンワン！ダーツの旅 〜</p>
+    </header>
+
+    <!-- スロットセクション -->
+    <section id="slot-section" class="slot-section">
+      <div class="slot-machine">
+        <div class="slot-viewport">
+          <!-- スロットの中心線 -->
+          <div class="slot-target-line"></div>
+          <!-- スロットの3D影 -->
+          <div class="slot-shadow-overlay"></div>
+          <!-- ドラムコンテナ -->
+          <div id="slot-container" class="slot-container">
+            <!-- JavaScriptでスロットアイテムを生成します -->
+          </div>
+        </div>
+      </div>
+      <button id="btn-launch" class="btn-launch">ダーツを投げる！</button>
+    </section>
+
+    <!-- 地球儀＆ダーツセクション (初期状態で非アクティブ) -->
+    <section id="map-section" class="map-section">
+      <!-- 左カラム: 地球儀とダーツフライトゾーン -->
+      <div class="globe-column">
+        <!-- 地球儀の背後のグローエフェクト -->
+        <div class="globe-back-glow"></div>
+        
+        <!-- D3地球儀描画用のSVG -->
+        <svg id="globe-svg" class="globe-svg">
+          <defs>
+            <!-- 国のグラデーション & 発光定義 -->
+            <linearGradient id="country-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff007f" />
+              <stop offset="100%" stop-color="#7928ca" />
+            </linearGradient>
+            <!-- 地球儀の影 -->
+            <radialGradient id="globe-shadow" cx="50%" cy="50%" r="50%">
+              <stop offset="70%" stop-color="#000000" stop-opacity="0" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.8" />
+            </radialGradient>
+          </defs>
+        </svg>
+
+        <!-- ダーツが飛ぶエリア -->
+        <div id="dart-flight-zone" class="dart-flight-zone">
+          <!-- ダーツ本体 (針先を基準にする) -->
+          <div id="dart" class="dart">
+            <!-- 斜め3D風のダーツSVGイラスト -->
+            <svg viewBox="0 0 80 80" width="80" height="80">
+              <!-- 影（ドロップシャドウ） -->
+              <path d="M 40,80 L 15,20 L 40,30 L 65,20 Z" fill="rgba(0,0,0,0.4)" filter="blur(2px)" transform="translate(4, 4) scale(0.95)" />
+              <!-- 金属製バレル（持ち手） -->
+              <path d="M 37,55 L 43,55 L 42,75 L 38,75 Z" fill="url(#metal-gradient)" />
+              <linearGradient id="metal-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7f8c8d" />
+                <stop offset="50%" stop-color="#bdc3c7" />
+                <stop offset="100%" stop-color="#95a5a6" />
+              </linearGradient>
+              <!-- スチール製チップ（針） -->
+              <path d="M 39,75 L 41,75 L 40,80 Z" fill="#2c3e50" stroke="#7f8c8d" stroke-width="0.5" />
+              <!-- シャフト（中間シャフト） -->
+              <rect x="39" y="30" width="2" height="25" fill="#d35400" />
+              <!-- フライト（赤い羽 / 3Dパースペクティブ風に重なる） -->
+              <!-- 左の羽 -->
+              <path d="M 40,30 L 18,10 C 22,25 30,35 40,35 Z" fill="#e74c3c" stroke="#c0392b" stroke-width="1" />
+              <!-- 右の羽 -->
+              <path d="M 40,30 L 62,10 C 58,25 50,35 40,35 Z" fill="#c0392b" stroke="#962d22" stroke-width="1" />
+              <!-- 中央の羽（垂直の羽、パース上少し狭く見える） -->
+              <path d="M 40,30 L 40,8 C 41,20 42,30 40,35 Z" fill="#ff4d4d" opacity="0.9" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右カラム: 結果詳細ダイアログ -->
+      <div id="result-modal" class="result-modal">
+        <div class="modal-header">
+          <div class="modal-title-wrapper">
+            <span id="modal-flag" class="modal-flag">🇯🇵</span>
+            <div>
+              <h2 id="modal-title" class="modal-title">日本</h2>
+              <div id="modal-subtitle" class="modal-subtitle">Japan (首都: 東京)</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-grid">
+          <div class="modal-card">
+            <div class="card-label">人口</div>
+            <div id="modal-population" class="card-value">約1億2500万人</div>
+          </div>
+          <div class="modal-card">
+            <div class="card-label">名物グルメ</div>
+            <div id="modal-food" class="card-value">寿司、天ぷら、和食</div>
+          </div>
+          <div class="modal-card">
+            <div class="card-label">おすすめ観光地</div>
+            <div id="modal-spot" class="card-value">富士山、京都、東京スカイツリー</div>
+          </div>
+          <div class="modal-card">
+            <div class="card-label">名作映画 (最大5作)</div>
+            <div id="modal-movies" class="card-value"></div>
+          </div>
+          <div class="modal-card full-width">
+            <div class="card-label">この国のおもしろトリビア</div>
+            <div id="modal-trivia" class="card-value">日本には自動販売機が非常に多く、世界最大級の密度を誇ります。</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-retry" class="btn-retry">もう一度投げる！</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- D3.js & TopoJSON CDN のインポート -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://unpkg.com/topojson-client@3"></script>
+
+  <!-- ローカルスクリプトのインポート -->
+  <script src="countries.js"></script>
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
